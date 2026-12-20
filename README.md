@@ -1,57 +1,94 @@
-# QueryFlow — Natural Language to SQL
+# QueryFlow – Natural Language to SQL
 
-A portfolio-ready MVP that converts a user's plain-English question into a read-only SQL query, validates it, runs it against a MySQL database, and displays the result.
+QueryFlow is a full-stack application that converts natural language questions into SQL queries using an AI-powered approach. It allows users to interact with a MySQL database without manually writing SQL.
 
 ## Features
-- React UI for natural-language questions and query results
-- Express API
-- LLM integration through an OpenAI-compatible chat-completions endpoint
-- Database schema introspection to ground SQL generation
-- SQL safety checks: only a single `SELECT` query is accepted
-- Query history stored in browser local storage
-- Example MySQL schema and seed data
 
-> This is a newly created MVP implementation based on the project description in the resume. It is not evidence that this exact code was previously developed or deployed.
+- Convert plain-English questions into SQL queries.
+- AI-powered SQL generation.
+- React-based interactive user interface.
+- Node.js and Express backend.
+- MySQL database integration.
+- Database schema inspection.
+- SQL safety validation for read-only queries.
+- Display query results in a structured table.
+- Store recent query history.
 
-## Requirements
-- Node.js 18+
-- MySQL 8+
-- An API key for an OpenAI-compatible LLM endpoint
+## Technologies Used
 
-## Setup
+**Frontend:** React.js, JavaScript, CSS, Vite
 
-### 1. Database
-Create a database and load the sample schema:
+**Backend:** Node.js, Express.js
+
+**Database:** MySQL
+
+**AI Integration:** OpenAI-compatible API
+
+## Project Structure
+
+- `client/` – Frontend application
+- `server/` – Backend API and SQL generation
+- `database/` – Database schema and sample data
+
+## Installation and Setup
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/tanusha-kothagorla/QueryFlow.git
+cd QueryFlow
+```
+
+### 2. Configure the database
 
 ```bash
 mysql -u root -p < database/schema.sql
 ```
 
-### 2. Backend
+### 3. Start the backend
+
 ```bash
 cd server
-cp .env.example .env
 npm install
+```
+
+Create a `.env` file using `.env.example` and configure your database credentials and API key.
+
+```bash
 npm run dev
 ```
-Fill in `DB_HOST`, `DB_USER`, `DB_PASSWORD`, `DB_NAME`, `LLM_API_KEY`, and optionally `LLM_MODEL` in `server/.env`.
 
-### 3. Frontend
-In another terminal:
+### 4. Start the frontend
+
+Open another terminal:
+
 ```bash
 cd client
 npm install
 npm run dev
 ```
-Open the Vite URL shown in the terminal (normally http://localhost:5173).
 
-## API
-- `GET /api/health` — service health
-- `GET /api/schema` — database tables and columns
-- `POST /api/query` — `{ "question": "Which products are low in stock?" }`
+Open the local URL displayed by Vite.
 
-## Safety notes
-- The API rejects statements other than a single `SELECT`.
-- The database account should be read-only in real deployments.
-- Never commit `.env` files or API keys.
-- LLM-generated SQL must be reviewed before use in production.
+## API Endpoints
+
+| Method | Endpoint | Description |
+|---|---|---|
+| GET | `/api/health` | Check API status |
+| GET | `/api/schema` | Retrieve database schema |
+| POST | `/api/query` | Generate and execute SQL |
+
+## Future Enhancements
+
+- Improve SQL validation.
+- Add user authentication.
+- Deploy the application online.
+- Add automated testing.
+- Improve query performance and security.
+
+## Author
+
+**Tanusha Kothagorla**
+
+GitHub: https://github.com/tanusha-kothagorla
+
