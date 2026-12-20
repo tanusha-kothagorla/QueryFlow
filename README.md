@@ -1,94 +1,87 @@
-# QueryFlow – Natural Language to SQL
+# QueryFlow — Natural Language to SQL
 
-QueryFlow is a full-stack application that converts natural language questions into SQL queries using an AI-powered approach. It allows users to interact with a MySQL database without manually writing SQL.
+QueryFlow is a full-stack demo that turns plain-English questions into read-only MySQL queries using an OpenAI-compatible chat-completions API.
 
-## Features
+## Requirements
+- Node.js 18 or newer (includes `npm`)
+- MySQL 8.x
+- An API key for an OpenAI-compatible LLM endpoint
 
-- Convert plain-English questions into SQL queries.
-- AI-powered SQL generation.
-- React-based interactive user interface.
-- Node.js and Express backend.
-- MySQL database integration.
-- Database schema inspection.
-- SQL safety validation for read-only queries.
-- Display query results in a structured table.
-- Store recent query history.
-
-## Technologies Used
-
-**Frontend:** React.js, JavaScript, CSS, Vite
-
-**Backend:** Node.js, Express.js
-
-**Database:** MySQL
-
-**AI Integration:** OpenAI-compatible API
-
-## Project Structure
-
-- `client/` – Frontend application
-- `server/` – Backend API and SQL generation
-- `database/` – Database schema and sample data
-
-## Installation and Setup
-
-### 1. Clone the repository
-
-```bash
-git clone https://github.com/tanusha-kothagorla/QueryFlow.git
-cd QueryFlow
+## Project structure
+```text
+QueryFlow/
+├── client/                 # React + Vite frontend
+├── server/                 # Express API
+├── database/schema.sql     # Demo database and sample data
+├── .gitignore
+└── README.md
 ```
 
-### 2. Configure the database
-
+## 1. Create the database
+Start MySQL, then run this from the project root:
 ```bash
 mysql -u root -p < database/schema.sql
 ```
+This creates the `queryflow` database and sample `products` and `orders` tables.
 
-### 3. Start the backend
+If the `mysql` command is not recognized, open MySQL Workbench, connect to your local server, open `database/schema.sql`, and execute the script.
 
+## 2. Configure the backend
+Open a terminal in the project folder:
 ```bash
 cd server
 npm install
 ```
+Copy `.env.example` to `.env`, then edit `.env` with your own local MySQL password and LLM API key. Never upload `.env` or share your API key.
 
-Create a `.env` file using `.env.example` and configure your database credentials and API key.
+Windows PowerShell:
+```powershell
+Copy-Item .env.example .env
+```
 
+Example `.env` values:
+```env
+PORT=5000
+CLIENT_ORIGIN=http://localhost:5173
+DB_HOST=localhost
+DB_PORT=3306
+DB_USER=root
+DB_PASSWORD=your_mysql_password
+DB_NAME=queryflow
+LLM_API_KEY=your_private_api_key
+LLM_BASE_URL=https://api.openai.com/v1
+LLM_MODEL=gpt-4o-mini
+```
+
+Start the backend:
 ```bash
 npm run dev
 ```
+Check `http://localhost:5000/api/health` in your browser. It should return a small JSON status response.
 
-### 4. Start the frontend
-
-Open another terminal:
-
+## 3. Start the frontend
+Open a **second** terminal in the project folder:
 ```bash
 cd client
 npm install
 npm run dev
 ```
+Open the local URL Vite prints, usually `http://localhost:5173`.
 
-Open the local URL displayed by Vite.
+## 4. Try it
+Try questions such as:
+- Which products have fewer than 10 items in stock?
+- Show total orders by status.
+- List the five most expensive products.
 
-## API Endpoints
+The backend needs MySQL and a valid LLM API key for `/api/query` to work. The frontend can load without them, but database schema and query features will show an error or remain unavailable until the services are configured.
 
-| Method | Endpoint | Description |
+## API
+| Method | Endpoint | Purpose |
 |---|---|---|
-| GET | `/api/health` | Check API status |
-| GET | `/api/schema` | Retrieve database schema |
-| POST | `/api/query` | Generate and execute SQL |
+| GET | `/api/health` | Backend health check |
+| GET | `/api/schema` | Read the current database schema |
+| POST | `/api/query` | Generate and execute one read-only query |
 
-## Future Enhancements
-
-- Improve SQL validation.
-- Add user authentication.
-- Deploy the application online.
-- Add automated testing.
-- Improve query performance and security.
-
-## Author
-
-**Tanusha Kothagorla**
-
-GitHub: https://github.com/tanusha-kothagorla
-
+## Safety note
+This is a learning/portfolio demo, not a production database security layer. Review generated SQL before relying on it. Use a dedicated MySQL account with read-only permissions; do not connect this demo to sensitive or production data.
